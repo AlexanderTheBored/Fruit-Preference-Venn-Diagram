@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Fruit Preference Venn Diagram</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      background: #f5f5fb;
+      line-height: 1.5;
+    }
+
+    h1, h2 {
+      text-align: center;
+      margin: 0;
+    }
+
+    h1 {
+      margin-bottom: 0.25rem;
+    }
+
+    h2 {
+      font-size: 0.95rem;
+      color: #555;
+      margin-bottom: 0.75rem;
+    }
+
+    .layout {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+      margin-top: 1.5rem;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 18px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    }
+
+    .venn-card {
+      padding: 1.5rem 1.75rem;
+      flex: 0 0 700px; /* more width for the Venn */
+      box-sizing: border-box;
+    }
+
+    .info-card {
+      padding: 1.25rem 1.5rem;
+      max-width: 340px;
+      box-sizing: border-box;
+    }
+
+    .info-card h3 {
+      margin-top: 0;
+      margin-bottom: 0.4rem;
+    }
+
+    .info-card ul {
+      margin: 0.4rem 0 0.8rem;
+      padding-left: 1.1rem;
+      font-size: 0.95rem;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.08rem 0.4rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #fff;
+      margin-left: 0.25rem;
+      vertical-align: middle;
+    }
+
+    .badge-a { background: #ffb347; }
+    .badge-b { background: #ffe066; color: #333; }
+    .badge-c { background: #9be7c4; color: #064; }
+    .badge-center { background: #6c5ce7; }
+
+    .totals {
+      margin-top: 0.6rem;
+      padding-top: 0.6rem;
+      border-top: 1px solid #eee;
+      font-size: 0.9rem;
+    }
+
+    .totals span {
+      display: block;
+      margin-bottom: 0.15rem;
+    }
+  </style>
+</head>
+<body>
+  <h1>Fruit Preference Venn Diagram</h1>
+  <h2>Apricots (A), Bananas (B), Cantaloupes (C)</h2>
+
+  <div class="layout">
+    <!-- Venn Diagram Card -->
+    <div class="card venn-card">
+      <!-- wider SVG, more space -->
+      <svg width="660" height="420" viewBox="0 0 660 420">
+        <!-- Circles -->
+        <!-- A: Apricots -->
+        <circle cx="230" cy="210" r="135" fill="#ffb347" fill-opacity="0.6" />
+        <!-- B: Bananas -->
+        <circle cx="430" cy="210" r="135" fill="#ffe066" fill-opacity="0.6" />
+        <!-- C: Cantaloupes -->
+        <circle cx="330" cy="310" r="135" fill="#9be7c4" fill-opacity="0.6" />
+
+        <!-- Labels for circles -->
+        <text x="230" y="80" text-anchor="middle" font-weight="600">Apricots (A)</text>
+        <text x="430" y="80" text-anchor="middle" font-weight="600">Bananas (B)</text>
+        <text x="330" y="400" text-anchor="middle" font-weight="600">Cantaloupes (C)</text>
+
+        <!-- Number bubbles -->
+
+        <!-- A only = 14 -->
+        <g>
+          <circle cx="150" cy="220" r="19" fill="white" />
+          <text x="150" y="224" text-anchor="middle"
+                font-family="Consolas, monospace" font-size="14">14</text>
+        </g>
+
+        <!-- B only = 12 -->
+        <g>
+          <circle cx="510" cy="220" r="19" fill="white" />
+          <text x="510" y="224" text-anchor="middle"
+                font-family="Consolas, monospace" font-size="14">12</text>
+        </g>
+
+        <!-- C only = 9 (bottom) -->
+        <g>
+          <circle cx="330" cy="360" r="19" fill="white" />
+          <text x="330" y="364" text-anchor="middle"
+                font-family="Consolas, monospace" font-size="14">9</text>
+        </g>
+
+        <!-- AB only = 3 -->
+        <g>
+          <circle cx="330" cy="165" r="19" fill="white" />
+          <text x="330" y="169" text-anchor="middle"
+                font-family="Consolas, monospace" font-size="14">3</text>
+        </g>
+
+        <!-- AC only = 9 -->
+        <g>
+          <circle cx="270" cy="255" r="19" fill="white" />
+          <text x="270" y="259" text-anchor="middle"
+                font-family="Consolas, monospace" font-size="14">9</text>
+        </g>
+
+        <!-- BC only = 7 -->
+        <g>
+          <circle cx="390" cy="255" r="19" fill="white" />
+          <text x="390" y="259" text-anchor="middle"
+                font-family="Consolas, monospace" font-size="14">7</text>
+        </g>
+
+        <!-- ABC = 8 (center) -->
+        <g>
+          <circle cx="330" cy="225" r="19" fill="white" />
+          <text x="330" y="229" text-anchor="middle"
+                font-family="Consolas, monospace" font-size="14" font-weight="700">8</text>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Info / Breakdown Card -->
+    <div class="card info-card">
+      <h3>Region Breakdown</h3>
+      <ul>
+        <li>Only <strong>A</strong> (Apricots)<span class="badge badge-a">A only</span>: <strong>14</strong></li>
+        <li>Only <strong>B</strong> (Bananas)<span class="badge badge-b">B only</span>: <strong>12</strong></li>
+        <li>Only <strong>C</strong> (Cantaloupes)<span class="badge badge-c">C only</span>: <strong>9</strong></li>
+        <li><strong>A &amp; B only</strong> (not C): <strong>3</strong></li>
+        <li><strong>A &amp; C only</strong> (not B): <strong>9</strong></li>
+        <li><strong>B &amp; C only</strong> (not A): <strong>7</strong></li>
+        <li><strong>All three</strong> A, B, and C<span class="badge badge-center">center</span>: <strong>8</strong></li>
+      </ul>
+
+      <div class="totals">
+        <span><strong>Total students:</strong> 62</span>
+        <span>Check: 14 + 12 + 9 + 3 + 9 + 7 + 8 = 62 ✓</span>
+      </div>
+
+      <div class="totals">
+        <span><strong>Answers:</strong></span>
+        <span>a) A only → <strong>14</strong></span>
+        <span>b) C only → <strong>9</strong></span>
+        <span>c) All three → <strong>8</strong></span>
+        <span>d) A &amp; C only → <strong>9</strong></span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
